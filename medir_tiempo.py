@@ -75,20 +75,16 @@ def main():
 
     tiempos = np.array(tiempos_ms, dtype=np.float64)
     promedio = float(np.mean(tiempos))
-    mediana = float(np.median(tiempos))
     minimo = float(np.min(tiempos))
     maximo = float(np.max(tiempos))
-    percentil_95 = float(np.percentile(tiempos, 95))
     significado = MENSAJES_CODIGO.get(codigo, "codigo desconocido")
     cumple = promedio <= 100.0
 
     print(f"Runs medidos: {args.runs}")
     print(f"Warmup: {args.warmup}")
     print(f"Promedio: {promedio:.3f} ms")
-    print(f"Mediana: {mediana:.3f} ms")
     print(f"Minimo: {minimo:.3f} ms")
     print(f"Maximo: {maximo:.3f} ms")
-    print(f"Percentil 95: {percentil_95:.3f} ms")
     print(f"Codigo ultima ejecucion: {codigo}")
     print(f"Significado: {significado}")
     print(f"Puntos ultima ejecucion: {puntos if puntos is not None else None}")

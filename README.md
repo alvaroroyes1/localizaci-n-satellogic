@@ -77,13 +77,6 @@ docker run --rm --memory=4g --cpus=1 detector-cuarto-circulo \
     python medir_tiempo.py --pattern patron.bmp --image imagen.tif --runs 100 --warmup 10
 ```
 
-Medir memoria pico aproximada:
-
-```bash
-docker run --rm --memory=4g --cpus=1 detector-cuarto-circulo \
-    /usr/bin/time -v python medir_tiempo.py --pattern patron.bmp --image imagen.tif --runs 100 --warmup 10
-```
-
 La medicion con Docker permite verificar ejecucion en un entorno limitado a 4 GB
 de RAM y 1 CPU logica. Esta prueba no reemplaza una medicion en hardware ARMv7
 real si Docker se ejecuta sobre una maquina x86/x64.
